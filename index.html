@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<style>html,body{background:#161d25;margin:0}html.tB,html.tB body{background:#eef1f6}.fl body{visibility:hidden}</style>
+<script>(function(h){var t="A";try{t=localStorage.getItem("am-theme")==="B"?"B":"A"}catch(e){}h.classList.add("fl","t"+t)})(document.documentElement)</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:,">
+<title>Автомаркетплейс · прототип</title>
+<link rel="preload" href="fonts/unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/golos-text-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/golos-text-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css?v=4e933b4f69">
+<link rel="stylesheet" href="css/app.css?v=4e933b4f69">
+<script>/* страница показывается, когда оба шрифта загружены: без подмены шрифта и сдвигов */(function(d){var done=function(){window.__fr=1;if(window.__ar)d.classList.remove("fl")};if(document.fonts&&document.fonts.load){Promise.all(["500 14px Unbounded","600 14px Unbounded","400 14px Golos","600 14px Golos","400 14px Onest","600 14px Onest","800 14px Onest"].map(function(f){return document.fonts.load(f,"АБВабвABCabc0123$")})).then(done,done)}else{done()}setTimeout(function(){d.classList.remove("fl")},2000)})(document.documentElement)</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="mk" id="brandMark"></span><span class="bn">Автомаркетплейс</span><small>прототип</small></div>
+  <div class="tb-roles"><span class="lbl">Компьютер:</span><div class="seg roles" id="deskRoles"><button type="button" data-act="deskRole" data-role="dealer"><i class="rd"></i><span class="rt"><b><span class="rn">Дилер</span><span class="dot" id="dealerDot"></span></b><small>заявки, машины, финансы</small></span></button><button type="button" data-act="deskRole" data-role="admin"><i class="rd"></i><span class="rt"><b><span class="rn">Администратор</span></b><small>API, дилеры, модерация</small></span></button></div></div>
+  <div class="tb-right">
+    <div class="dsw" id="designSw" role="group" aria-label="Вариант дизайна"><span>Дизайн:</span><button type="button" data-act="theme" data-t="A">A</button><button type="button" data-act="theme" data-t="B">Б</button></div>
+    <button class="btn dark" type="button" data-act="scnOpen" id="btnScn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13l10-6.5z"/></svg><span>Экскурсия</span></button>
+    <button class="btn" type="button" data-act="reset" id="btnReset"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4.5v4h-4"/></svg><span>Сбросить демо</span></button>
+  </div>
+</header>
+
+<main class="stage">
+  <section class="desk" aria-label="Экран компьютера">
+    <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url" id="deskUrl"></span><span class="who" id="deskWho"></span></div>
+    <div class="app">
+      <aside class="side"><div class="view" id="side"></div></aside>
+      <div class="main" id="deskScroll"><div class="view" id="deskView"></div></div>
+      <div class="dpush" id="dpush" data-act="dpushOpen" role="status"></div>
+      <div class="dim" id="deskDim" data-act="closeDesk"></div>
+      <div class="drawer" id="drawer"></div>
+      <div class="modal" id="modal"></div>
+    </div>
+  </section>
+
+  <section class="pcol" aria-label="Экран телефона">
+    <div class="prole"><i class="rd"></i><span class="rt"><b>Покупатель</b><small>каталог, заявки, доставка</small></span></div>
+    <div class="phone">
+      <div class="screen">
+        <div class="sbar"><span id="clock">9:41</span><span class="ind"><svg width="17" height="11" viewBox="0 0 17 11" aria-hidden="true"><rect x="0" y="7" width="3" height="4" rx="1" fill="currentColor"/><rect x="4.6" y="5" width="3" height="6" rx="1" fill="currentColor"/><rect x="9.2" y="2.6" width="3" height="8.4" rx="1" fill="currentColor"/><rect x="13.8" y="0" width="3" height="11" rx="1" fill="currentColor"/></svg><span class="bat"></span></span></div>
+        <div class="push" id="push" data-act="pushOpen"></div>
+        <div class="pview" id="phoneScroll"><div class="view" id="phoneView"></div></div>
+        <nav class="ptabs" id="ptabs"></nav>
+        <div class="pdim" id="pdim" data-act="closeSheet"></div>
+        <div class="psheet" id="psheet"></div>
+      </div>
+    </div>
+    <div class="pcap">Телефон покупателя: мобильная версия сайта</div>
+  </section>
+</main>
+<footer class="dock" aria-label="Экскурсия"><div class="view dock-in" id="dock"></div></footer>
+<div class="ov" id="ov"><div class="card" id="ovCard"></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="login" id="login" aria-hidden="true">
+  <div class="lcard">
+    <div class="lpic"><img class="pa" src="img/mercedes-e-navy.jpg" alt="" width="640" height="480"><img class="pb" src="img/bmw-x7-black.jpg" alt="" width="640" height="480">
+      <div class="lcap"><b>Машины с аукционов США, Кореи, Китая, Европы и ОАЭ</b><span>Несколько дилеров дают свою цену под ключ, покупатель сравнивает и выбирает</span></div></div>
+    <div class="lbody">
+      <div class="lbrand"><span class="lg-slot"></span><b>Автомаркетплейс</b><small>прототип</small></div>
+      <h1>Вход</h1>
+      <p>В прототипе логин и пароль не нужны. Выберите, кем войти: сразу начнётся короткая экскурсия, выйти из неё можно в любой момент.</p>
+      <button type="button" class="lbtn pri" data-act="login" data-as="buyer"><span><b>Войти как покупатель</b><small>каталог, сравнение дилеров, заявка</small></span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <button type="button" class="lbtn" data-act="login" data-as="dealer"><span><b>Войти как дилер</b><small>заявки, машины, цены, финансы</small></span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <button type="button" class="ladm" data-act="login" data-as="admin">Войти как администратор</button>
+      <div class="lfoot"><div class="dsw" role="group" aria-label="Вариант дизайна"><span>Дизайн:</span><button type="button" data-act="theme" data-t="A">A</button><button type="button" data-act="theme" data-t="B">Б</button></div><small>Данные вымышленные, курс условный: 1 USD = 3,25 BYN</small></div>
+    </div>
+  </div>
+</div>
+
+<script src="js/util.js?v=4e933b4f69"></script>
+<script src="js/store.js?v=4e933b4f69"></script>
+<script src="js/desk.js?v=4e933b4f69"></script>
+<script src="js/phone.js?v=4e933b4f69"></script>
+<script src="js/scenario.js?v=4e933b4f69"></script>
+<script src="js/main.js?v=4e933b4f69"></script>
+</body>
+</html>
